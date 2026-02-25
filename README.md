@@ -156,3 +156,9 @@ Loaded on-demand by agents:
 | `code-review-checklist` | Python review checklist (types, security, performance) |
 | `systematic-debugging` | Step-by-step debugging methodology |
 | `project-setup` | Onboarding to a new Python project |
+| `dagster` | Dagster assets, resources, sensors, partitions |
+| `streamlit` | Streamlit execution model, state, caching, multipage |
+| `solara` | Solara components, layout, routing, testing |
+| `solara-hooks` | Solara hooks reference (use_state, use_reactive, etc.) |
+| `solara-threading` | Background tasks (use_task, @task) |
+| `solara-caching` | Memoization and caching patterns |

@@ -1,6 +1,6 @@
 ---
 name: solara
-description: Solara reactive web app best practices — components, state management, hooks, testing, and common pitfalls
+description: Solara reactive web app best practices — components, layout, routing, testing, and common pitfalls. Load related skills for hooks, threading, and caching details.
 ---
 
 ## Component Model
@@ -21,44 +21,15 @@ def UserCard(name: str, email: str):
 - Accept data and callbacks as arguments (props).
 - Keep components small and composable.
 
-## State Management
+## State Management (Summary)
 
-**Global/shared state** — `solara.reactive()` at module level:
+Three levels of state — see the **solara-hooks** skill for full details:
 
-```python
-user_count = solara.reactive(0)
+- `solara.reactive(value)` — global/shared state at module level.
+- `solara.use_state(initial)` — component-local state.
+- `solara.use_reactive(value)` — bridges reactive variables and plain values for flexible component APIs.
 
-@solara.component
-def Counter():
-    solara.Button(f"Count: {user_count.value}", on_click=lambda: user_count.set(user_count.value + 1))
-```
-
-**Component-local state** — `solara.use_state()` inside a component:
-
-```python
-@solara.component
-def SearchBox():
-    query, set_query = solara.use_state("")
-    solara.InputText("Search", value=query, on_value=set_query)
-```
-
-**Bridging** — `solara.use_reactive()` to accept either a reactive variable or a plain value:
-
-```python
-@solara.component
-def Toggle(value: solara.Reactive[bool] = None):
-    reactive_value = solara.use_reactive(value, False)
-    solara.Switch(label="Enabled", value=reactive_value.value,
-                  on_value=reactive_value.set)
-```
-
-## Rules of Hooks
-
-These rules are strict — violating them causes silent bugs:
-
-1. **Top level only** — never call `use_state`, `use_reactive`, `use_effect`, or `use_memo` inside `if`, `for`, or `try` blocks.
-2. **Same order every render** — hooks must execute in identical order across re-renders.
-3. **Only in components** — hooks only work inside `@solara.component` functions.
+**Rules of hooks**: always call at the top level, same order every render, only inside `@solara.component`. See the **solara-hooks** skill for the complete reference.
 
 ## Layout
 
@@ -117,6 +88,36 @@ def test_click_counter():
 - Use `rc.find(v.Btn)` to locate widgets in complex trees.
 - Reserve browser/Playwright tests for custom frontend code or CSS.
 
+## Styling & Custom Components
+
+ipyvuetify attribute conventions — Python reserved words get an underscore suffix, kebab-case becomes snake_case:
+
+- `style` -> `style_`, `class` -> `class_` (e.g. `style_="width: 100px"`, `class_="ma-2"`)
+- `append-icon` -> `append_icon`, `v-model` -> `v_model`
+- Boolean attributes: pass `True` (e.g. `clearable=True`)
+
+Inject CSS with `solara.Style`:
+
+```python
+@solara.component
+def Page():
+    solara.Style("body { --sidebar-width: 300px; }")
+```
+
+Place `.css` files in an `assets/` directory at your app root for automatic inclusion.
+
+Custom components — use `reacton.ipyvuetify as rv` for type-safe ipyvuetify wrappers:
+
+```python
+import reacton.ipyvuetify as rv
+
+@solara.component
+def CustomChip(label: str, on_close: Callable):
+    chip = rv.Chip(children=[label], close_=True)
+    rv.use_event(chip, "click:close", lambda *_: on_close())
+    return chip
+```
+
 ## Anti-Patterns
 
 | Avoid | Do Instead |
@@ -126,7 +127,16 @@ def test_click_counter():
 | Hooks inside conditionals or loops | Always call hooks at the top level |
 | Monolithic components (>50 lines) | Break into smaller, composable components |
 | Browser tests for pure logic | Use headless `solara.render()` tests |
+| `style="..."` or `class="..."` on ipyvuetify | Use `style_="..."` and `class_="..."` |
+
+## Related Skills
+
+Load these for deeper guidance on specific topics:
+
+- **solara-hooks** — complete hooks reference (`use_state`, `use_reactive`, `use_effect`, `use_memo`, `use_previous`, etc.) with decision guide and rules.
+- **solara-threading** — background tasks and async patterns (`use_task`, `use_thread`, `@task` decorator).
+- **solara-caching** — memoization and caching (`use_memo` vs `@solara.memoize` vs `solara.cache.storage`).
 
 ## When to Use
 
-Load this skill when building or modifying Solara applications.
+Load this skill when building or modifying Solara applications. Load the related skills when working with hooks, threading, or caching specifically.
