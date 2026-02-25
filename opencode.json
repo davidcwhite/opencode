@@ -1,0 +1,91 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-sonnet-4-20250514",
+  "small_model": "anthropic/claude-haiku-4-20250514",
+  "autoupdate": false,
+  "share": "disabled",
+  "permission": {
+    "edit": "allow",
+    "read": "allow",
+    "webfetch": "allow",
+    "bash": {
+      "*": "ask",
+      "pytest*": "allow",
+      "python -m pytest*": "allow",
+      "ruff *": "allow",
+      "mypy *": "allow",
+      "python -c *": "allow",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git show*": "allow",
+      "git blame*": "allow",
+      "git branch*": "allow",
+      "git stash list*": "allow",
+      "git commit*": "ask",
+      "git push*": "ask",
+      "git pull*": "ask",
+      "git reset*": "ask",
+      "git rebase*": "ask",
+      "git merge*": "ask",
+      "git checkout*": "ask",
+      "git switch*": "ask",
+      "git stash*": "ask",
+      "ls *": "allow",
+      "find *": "allow",
+      "rg *": "allow",
+      "grep *": "allow",
+      "wc *": "allow",
+      "head *": "allow",
+      "tail *": "allow",
+      "cat *": "allow",
+      "rm *": "ask",
+      "rmdir *": "ask",
+      "mv *": "ask",
+      "pip install*": "ask",
+      "pip uninstall*": "ask",
+      "pip-compile*": "ask",
+      "uv *": "ask"
+    }
+  },
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "reserved": 10000
+  },
+  "watcher": {
+    "ignore": [
+      ".git/**",
+      ".venv/**",
+      "venv/**",
+      "__pycache__/**",
+      "*.pyc",
+      ".pytest_cache/**",
+      ".mypy_cache/**",
+      ".ruff_cache/**",
+      "*.egg-info/**",
+      ".tox/**",
+      "htmlcov/**",
+      ".coverage",
+      "build/**",
+      "dist/**"
+    ]
+  },
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true
+    },
+    "playwright": {
+      "type": "local",
+      "command": ["npx", "-y", "@playwright/mcp@latest"],
+      "enabled": true
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": ["npx", "-y", "chrome-devtools-mcp@latest", "--no-usage-statistics", "--no-performance-crux"],
+      "enabled": true
+    }
+  }
+}
